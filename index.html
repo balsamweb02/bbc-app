@@ -655,6 +655,13 @@ main{overflow-x:hidden}
 /* Log out button: same clean style for every user type */
 .btn.l.lo{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:16px 0 8px!important;padding:0 16px!important;border:0!important;border-radius:24px!important;background:linear-gradient(135deg,#E5484D,#C0362C)!important;color:#fff!important;font-size:15px;font-weight:600;box-shadow:0 6px 14px rgba(192,54,44,.28)!important}
 .btn.l.lo svg{flex:none}
+/* home tiles: labels wrap instead of overflowing on narrow phones */
+.mh-stats{gap:8px!important}
+.mh-stats button{padding:11px 9px!important;overflow:hidden;align-content:space-between}
+.mh-stats b{font-size:24px!important}
+.mh-stats span{white-space:normal!important;font-size:11px!important;line-height:1.2!important;overflow-wrap:anywhere;min-height:26px;display:flex;align-items:flex-end}
+.mh-stats svg{width:22px;height:22px}
+.mh-wel>div:last-child{min-width:0;overflow-wrap:anywhere}
 </style></head>
 <body>
 <div class="phone"><div class="sbar"><span id="clk">9:41</span><span class="isl"></span><span class="sic"><svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.7" y="5.5" width="3" height="6.5" rx="1"/><rect x="9.4" y="3" width="3" height="9" rx="1"/><rect x="14" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 6.5a15 15 0 0120 0M5.5 10.5a10 10 0 0113 0M9 14.5a5 5 0 016 0"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="21" height="11" rx="3.5" opacity=".6"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor" stroke="none"/><rect x="23" y="4" width="2" height="4" rx="1" fill="currentColor" stroke="none" opacity=".6"/></svg></span></div><div id="app"></div><div class="hind"></div><div class="toast" id="toast" role="status"></div></div>
@@ -1122,7 +1129,7 @@ VIEW.home=()=>{const m=me(),an=pubAnns()[0],n=upcoming().length,al=SK_ALB[0],top
  `<div class="mh-stats">${kp("Members",S.members.filter(x=>x.status==="approved").length,"linear-gradient(135deg,#0B2B5E,#0E3F8C)","users","dir")}${kp("Upcoming Events",n,"linear-gradient(135deg,#C02A93,#A61E86)","cal","events")}${kp("New Alerts",unread(),"linear-gradient(135deg,#FF9416,#EC7A0C)","mega","notif","go")}</div>`+
  `<div class="mh-card mh-quick"><div class="gtl">`+TL2("anns","mega","Updates",CL.org,"go")+TL2("notif","bell","Notifications",CL.rose,"go",unread()||"")+TL2("events","cal","Events",CL.grn,null,n||"")+TL2("learn","book","Learning",CL.amb)+`</div></div>`+
  (top.length?`<div class="mh-card"><div class="mh-h"><i style="background:#D6246E">${ic("grid",20)}</i><b>Business Categories</b></div><div class="mh-cats">${top.map(secTile).join("")}</div></div>`:"")+
- (an?`<div class="mh-card"><div class="mh-h"><i style="background:${CL.org}">${ic("mega",20)}</i><b>Latest Announcement</b><button data-a="go" data-n="anns">See all</button></div><div class="mh-ann"><div class="mh-pic">${ic("mega",30)}${al?skIm(al.p[0]):""}</div><div><b>${esc(an.t)}</b><p>${esc(an.b)}</p><div class="mh-meta"><em>BBC Skin</em>${dstr(an.d)}</div></div></div></div>`:"")+
+ (an?`<div class="mh-card"><div class="mh-h"><i style="background:${CL.org}">${ic("mega",20)}</i><b>Latest Announcement</b><button data-a="go" data-n="anns">See all</button></div><div class="mh-ann"><div><b>${esc(an.t)}</b><p>${esc(an.b)}</p><div class="mh-meta"><em>BBC Skin</em>${dstr(an.d)}</div></div></div></div>`:"")+
  pwb+`</main>`+nav()};
 A.sect=d=>{A.tab({n:"dir"});U.sect=d.c;U.mpn=20;render()};
 (()=>{const st=document.createElement("style");st.textContent=`
