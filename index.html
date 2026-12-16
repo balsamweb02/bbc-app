@@ -275,7 +275,7 @@ h3 svg{color:var(--wad)}h3 .more{color:var(--wad)!important;font-weight:700;text
  .side p{opacity:1!important;color:#475467;font-size:15px!important;line-height:1.55}
  .side .pill{display:inline-block;background:#0B2B5E;color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;margin:4px 6px 0 0}
  .side .pill.g{background:#C2409F;color:#fff}
- .side .acc{margin-top:22px;padding:14px 16px;background:#fff;border:1px solid #E4E7EC;border-left:4px solid #C2409F;border-radius:10px;font-size:13px;color:#475467}
+ .side .acc{display:block;margin-top:22px;padding:14px 16px;background:#fff;border:1px solid #E4E7EC;border-left:4px solid #C2409F;border-radius:10px;font-size:13px;color:#475467}
  .side .acc code{background:#EEF2F7;color:#0B2B5E}
  .side button{background:transparent!important;border:0!important;color:#667085!important;text-decoration:underline;padding:0!important;margin-top:14px;cursor:pointer}
 }
@@ -781,8 +781,12 @@ const photoRow=()=>{const d=U.draft||{};return `<div class="row" style="margin-b
 const AUTH={
 boot:()=>`<div class="sp"><div class="ring pulse"><img src="${BBC}" alt=""></div><h1 class="bw">BBC</h1><b>Beyond Business Community</b><div class="ld"><i></i></div></div>`,
 splash:()=>`<div class="sp"><div class="ring"><img src="${BBC}" alt="BBC Skin logo"></div><h1 class="bw">BBC</h1><b>Beyond Business Community</b><p class="tl">Connect | Collaborate | Learn | Grow | Give Back</p><div class="demo2"><button data-a="quick" data-n="member"><i style="background:#1A5AD6">${ic("user",24)}</i><div><b>Enter as Member</b><small>Kumaravel · one tap, no typing</small></div></button><button data-a="quick" data-n="admin"><i style="background:#7A3FD0">${ic("shield",24)}</i><div><b>Enter as BBC Skin Admin</b><small>Full admin access · one tap</small></div></button></div><div class="sec2"><button data-a="to" data-n="login">Log in</button><button data-a="to" data-n="register">Create account</button></div>${pwbL}</div>`,
-login:()=>`<div class="ax"><div class="ah"><img class="lg2" src="${BBC}" alt=""><h2>Welcome back</h2><p>Log in to your BBC community</p></div><div class="ac"><b class="qh">Quick access (prototype)</b><div class="qq"><button data-a="quick" data-n="member"><i style="background:#1A5AD6">${ic("user")}</i><b>Member</b><small>Kumaravel</small></button><button data-a="quick" data-n="admin"><i style="background:#7A3FD0">${ic("shield")}</i><b>Admin</b><small>BBC Skin team</small></button></div><div class="dv">or sign in manually</div>${fi("Email or mobile number","lg1","you@example.com","text","mail",U.draft?.lg1||"")}<label for="lg2">Password</label><div class="fw ${U.err.lg2?"bad":""}">${ic("lock",18)}<input id="lg2" type="${U.pwv?"text":"password"}" placeholder="Password"><button data-a="eye" style="color:var(--blue);font-weight:600;font-size:13px">${U.pwv?"Hide":"Show"}</button></div>${U.err.lg2?`<div class="er">${U.err.lg2}</div>`:""}<button class="btn" data-a="login">Log in</button><div style="display:flex;justify-content:space-between;margin-top:12px"><button data-a="to" data-n="forgot" style="color:var(--blue);font-weight:600">Forgot password?</button><button data-a="to" data-n="register" style="color:var(--blue);font-weight:600">Create account</button></div></div></div>`,
-forgot:()=>`<div class="ax"><div class="ah"><button class="ib" data-a="to" data-n="login" aria-label="Back">${ic("back")}</button><h2>Reset password</h2><p>Demo flow: no email is actually sent.</p></div><div class="ac">${fi("Email address","fg1","you@example.com","email","mail")}<button class="btn" data-a="forgot">Send reset link (simulated)</button></div></div>`,
+login:()=>`<div class="ax"><div class="ah"><img class="lg2" src="${BBC}" alt=""><h2>Welcome back</h2><p>Log in to your BBC community</p></div><div class="ac"><b class="qh">Quick access (prototype)</b><div class="qq"><button data-a="quick" data-n="member"><i style="background:#1A5AD6">${ic("user")}</i><b>Member</b><small>Kumaravel</small></button><button data-a="quick" data-n="admin"><i style="background:#7A3FD0">${ic("shield")}</i><b>Admin</b><small>BBC Skin team</small></button></div><div class="dv">or sign in manually</div>${fi("Email or mobile number","lg1","you@example.com","text","mail",U.draft?.lg1||"")}<label for="lg2">Password</label><div class="fw ${U.err.lg2?"bad":""}">${ic("lock",18)}<input id="lg2" type="${U.pwv?"text":"password"}" placeholder="Password"><button data-a="eye" style="color:var(--blue);font-weight:600;font-size:13px">${U.pwv?"Hide":"Show"}</button></div>${U.err.lg2?`<div class="er">${U.err.lg2}</div>`:""}<button class="btn" data-a="login">Log in</button><div style="display:flex;justify-content:space-between;margin-top:12px"><button data-a="fgstart" style="color:var(--blue);font-weight:600">Forgot password?</button><button data-a="to" data-n="register" style="color:var(--blue);font-weight:600">Create account</button></div></div></div>`,
+forgot:()=>{const f=U.fg||(U.fg={s:1}),back=f.s>1?"fgback":"fgexit",
+ hd=(t,p)=>`<div class="ah"><button class="ib" data-a="${back}" aria-label="Back">${ic("back")}</button><h2>${t}</h2><p>${p}</p></div>`;
+ if(f.s===1)return `<div class="ax">${hd("Forgot password","Enter your registered email or mobile number. We will send you a 6-digit OTP.")}<div class="ac">${fi("Email or mobile number","fg1","you@example.com","text","mail",f.id||"")}<button class="btn" data-a="fgsend">Send OTP</button></div></div>`;
+ if(f.s===2)return `<div class="ax">${hd("Verify OTP","Enter the 6-digit OTP sent to "+esc(f.mask)+".")}<div class="ac"><label for="fgo">One-time password</label><input class="in ${U.err.fgo?"bad":""}" id="fgo" type="tel" maxlength="6" placeholder="••••••" inputmode="numeric" style="text-align:center;font-size:20px;letter-spacing:8px" autocomplete="one-time-code">${U.err.fgo?`<div class="er">${U.err.fgo}</div>`:""}<button class="btn" data-a="fgverify">Verify OTP</button><div style="display:flex;justify-content:space-between;margin-top:12px"><button data-a="fgresend" style="color:var(--blue);font-weight:600">Resend OTP</button><button data-a="fgback" style="color:var(--blue);font-weight:600">Change number / email</button></div><div class="card" style="margin-top:14px;text-align:center"><b>Demo only</b><p class="hint" style="margin:6px 0 0">No SMS or email is actually sent in this prototype.<br>Your OTP is <b style="font-size:20px;letter-spacing:4px;color:var(--navy)">${f.otp}</b></p></div></div></div>`;
+ return `<div class="ax">${hd("Create new password","OTP verified. Choose a new password for your account.")}<div class="ac">${fi("New password","fg3","At least 6 characters","password","lock","")}${fi("Confirm new password","fg4","Repeat new password","password","lock","")}<button class="btn" data-a="fgreset">Save new password</button></div></div>`},
 register:()=>{const d=U.draft||{},s=U.rs,g=k=>d[k]||"",er=k=>U.err[k]?`<div class="er">${U.err[k]}</div>`:"";let b;
  if(s===1)b=photoRow()+fi("Full name","r1","Your full name","text","user",g("r1"))+fi("Email address","r3","you@example.com","email","mail",g("r3"))+fi("Phone number","r4","+91 98765 43210","tel","phone",g("r4"))+fi("Password","r10","Min 6 characters (dummy password)","password","lock",g("r10"))+fi("Confirm password","r11","Repeat password","password","lock",g("r11"));
  else if(s===2)b=fi("Business name","r2","e.g. Morgan Retail Co.","text","brief",g("r2"))+fi("Designation","r5","e.g. Founder","text","user",g("r5"))+`<label for="r6">Work category</label><select class="in ${U.err.r6?"bad":""}" id="r6"><option value="">Select work category</option>${IND.map(x=>`<option ${x===g("r6")?"selected":""}>${x}</option>`).join("")}</select>${er("r6")}`+fi("Location","r7","City","text","pin",g("r7"));
@@ -792,7 +796,7 @@ pending:()=>`<div class="ctr"><span class="tag w" style="font-size:14px;padding:
 rejected:()=>`<div class="ctr"><span class="tag e" style="font-size:14px;padding:8px 16px">Not approved</span><h2 style="margin-top:14px;color:var(--navy)">Registration not approved</h2><p class="hint" style="max-width:290px">Please contact the BBC Skin team for details.</p><button class="btn l" data-a="logout">Back to login</button></div>`,
 suspended:()=>`<div class="ctr"><span class="tag w" style="font-size:14px;padding:8px 16px">Access paused</span><h2 style="margin-top:14px;color:var(--navy)">Account paused</h2><p class="hint">Please contact the BBC Skin team to restore access.</p><button class="btn l" data-a="logout">Back to login</button></div>`};
 /* ---------- Command / suggestion search ---------- */
-const CMDS=[["Open community chat","comm"],["Find a member","dir"],["Upcoming events","events"],["Announcements","anns"],["Learning hub","learn"],["Business catalogue","cat"],["My profile","me"],["Edit my profile","edit"]];
+const CMDS=[["Open community chat","comm"],["Find a member","dir"],["Upcoming events","events"],["Announcements","anns"],["Learning hub","learn"],["My profile","me"],["Edit my profile","edit"]];
 function sugHtml(q){q=q.trim().toLowerCase();
  if(!q)return `<div class="try"><span>Try</span>${CMDS.slice(0,6).map(c=>`<button class="qk" data-a="cmd" data-n="${c[1]}">${c[0]}</button>`).join("")}</div>`;
  const cm=CMDS.filter(c=>c[0].toLowerCase().includes(q)),ms=visible().filter(m=>(m.name+m.biz+m.ind+m.loc+m.offer+m.services.join(" ")).toLowerCase().includes(q)).slice(0,5);
@@ -803,7 +807,6 @@ const LIST={
 dir:()=>{const q=U.q.toLowerCase(),l=visible().filter(m=>(!U.ind||m.ind===U.ind)&&(!U.loc||m.loc===U.loc)&&(!q||(m.name+m.biz+m.desig+m.desc+m.services.join(" ")).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));return mcnt(l)+(l.length?l.map(m=>pcard(m)).join(""):empty("No members match your search."))},
 a_mem:()=>{const q=U.q.toLowerCase(),l=S.members.filter(m=>m.role!=="BBC Skin Admin"&&(!U.mst||(U.mst==="restricted"?rcount(m)>0:m.status===U.mst))&&(!U.act||actOf(m)===U.act)&&(!U.ind||m.ind===U.ind)&&(!U.loc||m.loc===U.loc)&&(!q||(m.name+m.biz+m.email).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));return mcnt(l)+(l.length?l.map(m=>pcard(m,true)).join(""):empty("No members match."))},
 a_appr:()=>{const q=U.q.toLowerCase(),l=S.members.filter(m=>m.role!=="BBC Skin Admin"&&(U.af==="all"||m.status===U.af)&&(!q||(m.name+m.biz+m.email).toLowerCase().includes(q)));return l.length?l.map(m=>`<div class="card row"><button class="row g" data-a="go" data-n="prof" data-id="${m.id}">${av(m,48)}<div class="g"><b>${esc(m.name)}</b><span>${esc(m.biz)} · ${esc(m.ind)}</span><small>${esc(m.loc)}</small></div></button>${m.status==="pending"?`<button class="ib" style="color:var(--ok);background:#DFF3E8" data-a="decide" data-id="${m.id}" data-n="approved" aria-label="Approve">${ic("check")}</button><button class="ib" style="color:var(--err);background:#FCE9E7" data-a="decide" data-id="${m.id}" data-n="rejected" aria-label="Reject">${ic("x")}</button>`:st(m.status)}</div>`).join(""):empty("No registrations in this view.")},
-cat:()=>{const q=U.q.toLowerCase(),l=[];visible().forEach(m=>m.cat.forEach(c=>{if(!q||(c.n+c.d+c.c+m.biz).toLowerCase().includes(q))l.push([m,c])}));return l.length?`<div class="cg">${l.map(([m,c])=>`<button class="ci" data-a="go" data-n="prof" data-id="${m.id}"><div class="th" style="background:#0B2B5E">${ic("box",30)}</div><div class="tx"><b>${esc(c.n)}</b>${c.p?`<span class="pr">${esc(c.p)}</span>`:""}<p>${esc(c.d)}</p><small class="hint" style="margin:2px 0 0">${esc(m.biz)}</small></div></button>`).join("")}</div>`:empty("No catalogue items found.")},
 learn:()=>{const q=U.q.toLowerCase(),l=S.res.filter(r=>r.status==="published"&&(U.rc==="All"||r.cat===U.rc)&&(!q||(r.t+r.d).toLowerCase().includes(q)));return l.length?l.map(r=>`<button class="card row" data-a="go" data-n="res" data-id="${r.id}"><div class="av" style="background:var(--sky);color:var(--navy);border-radius:12px;box-shadow:none">${ic(r.ty==="Video"?"img":r.ty==="Course"?"book":"file")}</div><div class="g"><b>${esc(r.t)}</b><span>${r.ty} · ${esc(r.cat)}</span></div>${ic("chev")}</button>`).join(""):empty("No resources found.")}};
 let evCard=e=>{const ps=e.regs.map(mb).filter(Boolean);return `<button class="card" data-a="go" data-n="event" data-id="${e.id}"><div class="row"><div class="dt"><b>${e.date.slice(8)}</b><span>${mon(e.date)}</span></div><div class="g"><b>${esc(e.t)}</b><span>${e.time} · ${esc(e.mode)}</span><small>${esc(e.loc)}</small></div>${e.regs.includes(S.session)?'<span class="tag ok" style="margin:0">Going</span>':""}</div><div class="stack">${ps.slice(0,4).map(m=>av(m,26)).join("")}<small>${ps.length?ps.length+" going":"Be the first to register"} · by BBC Skin</small></div></button>`};
 /* ---------- Views ---------- */
@@ -823,7 +826,6 @@ prof:()=>{const m=mb(+U.r.id);return hdr("Business profile",1)+`<main>${m&&(m.st
 me:()=>hdr("My profile",adm())+`<main>${profile(me(),true)}${adm()?"":`<div class="pf"><h3>Account</h3><section class="card accs"><button class="info acr" data-a="go" data-n="plan"><svg class="aci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.6 1.7-2.3 2.5-2.3s1.9.7 2.5 2.3M14 10h4M14 13.5h3"/></svg><div><b>My membership</b><small>${planLine()}</small></div></button><button class="info acr" data-a="go" data-n="set"><svg class="aci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2"/></svg><div><b>Settings &amp; privacy</b><small>Notifications, activity mode</small></div></button></section></div>`}<button class="btn l lo" data-a="logout">${ic("out",18)}<span>Log out</span></button>${pwb.replace('class="pw2"','class="pw2" style="justify-content:center;color:var(--mut)"')}</main>`+(adm()?"":nav()),
 edit:()=>{const m=me();return hdr("Edit profile",1)+`<main><div class="card row">${av(m,60)}<div class="g"><b>Profile photo</b><span>Stored on this device only</span></div><button class="btn o s" data-a="pick" data-n="avatar">${ic("cam",15)} Change</button></div>${fld("Business name","e1","","text",m.biz)}${fld("Owner name","e2","","text",m.name)}${fld("Designation","e3","","text",m.desig)}<label for="e4">Work category</label>${sel2("e4",IND,m.ind)}${fld("Location","e5","","text",m.loc)}<label for="e7">Business description</label><textarea class="in" id="e7" rows="4">${esc(m.desc)}</textarea>${fld("Services offered (comma separated)","e8","","text",m.services.join(", "))}${fld("What we offer","e9","","text",m.offer)}${fld("What we need","e10","","text",m.need)}<button class="btn" data-a="saveprof">Save changes</button></main>`},
 mycat:()=>{const m=me(),d=U.draft||{};return hdr("My catalogue",1)+`<main><p class="hint">Shown on your profile like a WhatsApp Business catalogue. Only you can edit it.</p>${m.cat.map(c=>`<div class="card"><b>${esc(c.n)}</b> <span class="tag">${esc(c.c)}</span>${c.p?`<div style="color:var(--ok);font-weight:700">${esc(c.p)}</div>`:""}<p style="font-size:14px">${esc(c.d)}</p><button class="btn l s" data-a="itemedit" data-id="${c.id}">Edit</button> <button class="btn l s" style="color:var(--err)" data-a="itemdel" data-id="${c.id}">Delete</button></div>`).join("")||empty("No items yet.")}<h3>${d.id?"Edit item":"Add item"}</h3><div class="card">${fld("Item name","c1","e.g. Brand workshop","text",d.n)}${fld("Category","c2","e.g. Consulting","text",d.c)}${fld("Price (optional)","c4","e.g. ₹12,000","text",d.p)}<label for="c3">Description</label><textarea class="in" id="c3" rows="3">${esc(d.d||"")}</textarea><button class="btn" data-a="itemsave">${d.id?"Save item":"Add item"}</button></div></main>`},
-cat:()=>hdr("Business catalogue",1)+`<main><div class="sbx" style="margin-bottom:12px">${ic("search",18)}<input data-in="q" value="${esc(U.q)}" placeholder="Search products and services" aria-label="Search"></div><div id="list">${LIST.cat()}</div></main>`,
 events:()=>{const up=upcoming(),pa=S.events.filter(e=>e.status==="published"&&e.date<today()).sort((a,b)=>b.date.localeCompare(a.date));return hdr("Official events","","Published by BBC Skin")+`<main>${up.length||pa.length?up.map(evCard).join("")+(pa.length?`<h3>Past events</h3>`+pa.map(evCard).join(""):""):WEB_EVENTS.length?"":empty("No events yet.")}${WEB_EVENTS.length?`<h3>Past events from our website</h3>`+WEB_EVENTS.map(webCard).join(""):""}</main>`+nav()},
 event:()=>{const e=S.events.find(x=>x.id===+U.r.id),r=e.regs.includes(S.session),past=e.date<today(),ps=e.regs.map(mb).filter(Boolean);return hdr("Event details",1)+`<main>${e.poster?`<img class="evh" src="${e.poster}" alt="">`:""}<div class="hero"><small>${esc(e.mode)} · Official BBC Skin event</small><h2>${esc(e.t)}</h2><div>${dstr(e.date)} · ${e.time}</div></div><div class="card"><p>${ic("pin",15)} ${esc(e.loc)}</p><p style="margin-top:8px">${esc(e.desc)}</p></div>${(e.gallery||[]).length?`<h3>Gallery</h3><div class="evg ro">${e.gallery.map(x=>`<div><img src="${x}" alt=""></div>`).join("")}</div>`:""}${e.link&&okUrl(e.link)?`<a class="btn l" style="display:block;text-align:center;text-decoration:none" href="${esc(e.link)}" target="_blank" rel="noopener">Registration link ↗</a>`:""}${ps.length?`<h3>Going (${ps.length})</h3><div class="card">${ps.map(m=>`<button class="row" style="width:100%;padding:6px 0" data-a="go" data-n="prof" data-id="${m.id}">${av(m,40)}<div class="g"><b style="font-size:14px">${esc(m.name)}</b><span>${esc(m.biz)}</span></div></button>`).join("")}</div>`:""}${adm()?"":past?`<span class="tag">Event completed</span>`:`<button class="btn ${r?"d":""}" data-a="reg" data-id="${e.id}" ${r?"disabled":""}>${r?"Registered ✓":"Register for this event"}</button>`}</main>`},
 learn:()=>{const cats=["All",...new Set(S.res.filter(r=>r.status==="published").map(r=>r.cat))];return hdr("Learning","","Resources from BBC Skin")+`<main><div class="sbx" style="margin-bottom:10px">${ic("search",18)}<input data-in="q" value="${esc(U.q)}" placeholder="Search resources" aria-label="Search"></div><div class="chips">${cats.map(c=>`<button data-a="rc" data-n="${c}" class="${U.rc===c?"on":""}">${c}</button>`).join("")}</div><div id="list">${LIST.learn()}</div></main>`+nav()},
@@ -852,7 +854,7 @@ VIEW.comm=()=>{const m=S.msgs,col=id=>`hsl(${id*47%360},55%,34%)`,td=new Date().
  (U.emo?`<div class="emo">${EMO.map(e=>`<button data-a="ins" data-e="${e}">${e}</button>`).join("")}</div>`:"")+
  (U.tray?`<div class="tray"><button data-a="pick" data-n="photo"><i style="background:#C2275B">${ic("img")}</i>Photo</button><button data-a="pick" data-n="doc"><i style="background:#1A5AD6">${ic("file")}</i>Document</button><button data-a="cam"><i style="background:#0B2B5E">${ic("cam")}</i>Camera</button><button data-a="loc"><i style="background:#5B5BD6">${ic("pin")}</i>Location</button><button data-a="ctc"><i style="background:#127A8C">${ic("user")}</i>Contact</button><button data-a="pollnew"><i style="background:#7A3FD0">${ic("dash")}</i>Poll</button><button data-a="pick" data-n="opp"><i style="background:#C26A00">${ic("bulb")}</i>Opportunity</button><button data-a="pick" data-n="act"><i style="background:#C2409F">${ic("cal")}</i>Activity</button></div>`:"")+
  `<div class="cb"><div class="pl"><button class="ib" data-a="emo" aria-label="Emoji" style="font-size:21px">😊</button><input id="msg" placeholder="Message the community" aria-label="Message" autocomplete="off"><button class="ib" data-a="tray" aria-label="Attach">${ic("clip")}</button></div><button class="snd" data-a="send" aria-label="Send">${ic("send")}</button></div>`};
-VIEW.ginfo=()=>{const ps=groupMembers().slice().sort((a,b)=>online(b)-online(a)||a.name.localeCompare(b.name)),M=S.msgs,t=U.gt||"media",
+VIEW.ginfo=()=>{const ps=groupMembers().filter(m=>adm()||m.id!==S.session).sort((a,b)=>online(b)-online(a)||a.name.localeCompare(b.name)),M=S.msgs,t=U.gt||"media",
  media=M.filter(x=>x.img),docs=[],links=[],opps=M.filter(x=>x.ty==="Opportunity").slice().reverse(),who=x=>esc((mb(x.by)||{name:"Member"}).name);
  M.forEach(x=>{(x.att||[]).forEach(a=>docs.push([a,x]));((x.tx||"").match(/https?:\/\/\S+|www\.\S+/g)||[]).forEach(u=>links.push([u,x]))});
  const emp=m=>`<div class="emp" style="padding:22px 10px">${m}</div>`,
@@ -909,14 +911,34 @@ function enter(m){if(m.status==="pending"&&!payOk(m)){S.session=null;save();U.dr
 const refresh=()=>{if(U.r.n!=="comm")return;const f=$("#feed"),near=!f||f.scrollHeight-f.scrollTop-f.clientHeight<140,had=document.activeElement&&document.activeElement.id==="msg";U.cq=v("msg");U.ks=near?null:f.scrollTop;render();if(had){const i=$("#msg");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}};
 const keep=()=>{const f=$("#feed");U.ks=f?f.scrollTop:null;U.cq=v("msg")};
 /* ---------- Actions ---------- */
-const GA={prof:"directory",cat:"directory",event:"events",res:"learning",anns:"community"};
+const GA={prof:"directory",event:"events",res:"learning",anns:"community"};
 const A={
 to:d=>{U.draft=null;U.rs=1;U.err={};to(d.n)},
 eye:()=>{const l1=v("lg1");U.pwv=!U.pwv;U.draft={lg1:l1};render()},
 quick:d=>{const m=S.members.find(x=>x.email===(d.n==="admin"?"admin@bbc.demo":"member@bbc.demo"));if(!m)return toast("Demo account missing. Use Reset demo data.");S.session=m.id;save();enter(m)},
 login:()=>{const id=v("lg1").trim().toLowerCase(),p=v("lg2");U.err={};U.draft={lg1:id};if(!id)U.err.lg1="Enter your email or mobile number.";if(!p)U.err.lg2="Enter your password.";
  if(!Object.keys(U.err).length){const m=S.members.find(x=>x.email.toLowerCase()===id||(x.phone&&x.phone.replace(/\s/g,"")===id.replace(/\s/g,"")));if(!m||m.pw!==p)U.err.lg2="Incorrect email/mobile or password.";else{S.session=m.id;save();return enter(m)}}render()},
-forgot:()=>{if(!/^\S+@\S+\.\S+$/.test(v("fg1")))return toast("Enter a valid email");toast("Reset link simulated (demo)");to("login")},
+fgstart:()=>{U.fg={s:1};to("forgot")},
+fgexit:()=>{U.fg=null;to("login")},
+fgback:()=>{const f=U.fg||{s:1};U.err={};if(f.s>1){f.s=1;f.otp=null;f.verified=false;render()}else{U.fg=null;to("login")}},
+fgsend:()=>{const id=v("fg1").trim().toLowerCase(),f=U.fg||(U.fg={s:1});U.err={};f.id=id;
+ if(!id){U.err.fg1="Enter your email or mobile number.";return render()}
+ const m=S.members.find(x=>x.email.toLowerCase()===id||(x.phone&&x.phone.replace(/\s/g,"")===id.replace(/\s/g,"")));
+ if(!m){U.err.fg1="No account found with this email or mobile number.";return render()}
+ const em=id.includes("@"),mask=em?m.email.replace(/^(.).*(@.*)$/,"$1•••$2"):"•••• •••• "+String(m.phone).replace(/\D/g,"").slice(-4);
+ Object.assign(f,{s:2,mid:m.id,mask,otp:String(Math.floor(100000+Math.random()*900000)),exp:Date.now()+300000,tries:0});toast("OTP sent (demo)");render()},
+fgresend:()=>{const f=U.fg;if(!f||f.s!==2)return;U.err={};f.otp=String(Math.floor(100000+Math.random()*900000));f.exp=Date.now()+300000;f.tries=0;toast("New OTP sent (demo)");render()},
+fgverify:()=>{const f=U.fg;if(!f||f.s!==2)return;const o=v("fgo").replace(/\D/g,"");U.err={};
+ if(o.length!==6)U.err.fgo="Enter the 6-digit OTP.";
+ else if(Date.now()>f.exp)U.err.fgo="This OTP has expired. Tap Resend OTP.";
+ else if(o!==f.otp){f.tries++;U.err.fgo=f.tries>=5?"Too many wrong attempts. Tap Resend OTP to get a new one.":"Incorrect OTP. Please try again.";if(f.tries>=5)f.otp="x"}
+ else{f.s=3;f.verified=true}
+ render()},
+fgreset:()=>{const f=U.fg;if(!f||f.s!==3||!f.verified)return;const a=v("fg3"),b=v("fg4");U.err={};
+ if(a.length<6)U.err.fg3="Use at least 6 characters.";else if(a!==b)U.err.fg4="Passwords do not match.";
+ if(Object.keys(U.err).length)return render();
+ const m=S.members.find(x=>x.id===f.mid);if(!m){U.fg=null;return to("login")}
+ m.pw=a;save();U.fg=null;U.draft={lg1:m.email};to("login");toast("Password changed. Please log in with your new password.")},
 rnext:()=>{rcol();const e=vs(U.rs);U.err=e;if(!Object.keys(e).length)U.rs++;render()},
 rback:()=>{rcol();U.err={};if(U.rs>1){U.rs--;render()}else{U.rs=1;U.draft=null;to("login")}},
 rfill:()=>{U.draft={r1:"Rohan Mehta",r2:"Mehta Foods",r3:"rohan"+(Date.now()%100000)+"@example.com",r4:"+91 98765 43210",r5:"Founder",r6:"Manufacturing",r7:"Madurai",r8:"Packaged snacks and spices for retail partners.",r9:"Snacks, Spices",r10:"demo123",r11:"demo123",r12:true};U.err={};render();toast("Sample details filled")},
@@ -1120,13 +1142,13 @@ ADM.a_dash=()=>{const M=S.members.filter(x=>x.role!=="BBC Skin Admin"),pend=M.fi
 /* business categories: the detailed work categories grouped into broad sectors */
 Object.assign(I,{grid:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",fork:"M6 3v6a2 2 0 004 0V3M8 3v18M17 3c-2 0-3 3-3 6s1 4 3 4v8M17 3v10",factory:"M3 21V10l6 4v-4l6 4V3h4l2 18zM7 18h1M12 18h1M17 18h1",store:"M6 8h12l1 13H5zM9 10V6a3 3 0 016 0v4",laptop:"M5 5h14v10H5zM2 19h20",heart:"M12 20C6 16 3 12.5 3 9a4.5 4.5 0 019-1 4.5 4.5 0 019 1c0 3.500-3 7-9 11z",helmet:"M3 18h18M5 18v-3a7 7 0 0114 0v3M10 8.500V5h4v3.500",shirt:"M8 4L3 7l2 5 2-1v10h10V11l2 1 2-5-5-3a4 4 0 01-8 0z",cap:"M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6",camera:"M3 7h4l2-3h6l2 3h4v13H3zM12 10a3.500 3.500 0 100 7 3.500 3.500 0 000-7z",brief:"M3 8h18v12H3zM8 8V4h8v4M3 13h18"});
 const SECT=[["Food & Beverages","fork","#E8590C","#FFEEDD",["Food & Catering","Organic Food & Agriculture"]],["Manufacturing","factory","#1565D8","#E0EDFD",["Manufacturing"]],["Retail & Trading","store","#7B2CBF","#F1E5FC",["Retail","Trading","Sales"]],["IT & Technology","laptop","#0C8577","#E0F7F1",["Technology","Developer","Designer"]],["Health & Wellness","heart","#D9540B","#FFF3DC",["Healthcare"]],["Construction & Property","helmet","#A86F00","#E3F0FD",["Real Estate","Home Interiors & Furnishing"]],["Textiles & Apparel","shirt","#C2255C","#FDE7F0",["Tailoring & Apparel","Textiles & Handloom"]],["Education & Childcare","cap","#3B4CC0","#E8EAFC",["Education","Childcare & Learning"]],["Events & Media","camera","#9C36B5","#F7E6FA",["Events & Photography","Marketing"]],["Business Services","brief","#2B5C8A","#E4EEF6",[]]];
-const sectOf=m=>(SECT.find(x=>x[4].includes(m.ind))||SECT[SECT.length-1])[0];
-const sectList=()=>{const v=visible();return SECT.map(x=>({x,l:v.filter(m=>sectOf(m)===x[0]).sort((a,b)=>a.name.localeCompare(b.name))})).sort((a,b)=>b.l.length-a.l.length)};
+const sectOf=m=>(SECT.find(x=>x[4].includes(m.ind))||SECT[SECT.length-1])[0];window.sectOf=sectOf;
+const sectList=()=>{const v=visible().filter(m=>m.role!=="BBC Skin Admin"&&m.id!==S.session);return SECT.map(x=>({x,l:v.filter(m=>sectOf(m)===x[0]).sort((a,b)=>a.name.localeCompare(b.name))})).sort((a,b)=>b.l.length-a.l.length)};
 const secTile=o=>`<button data-a="sect" data-c="${esc(o.x[0])}" style="background:${o.x[3]}"><i style="color:${o.x[2]}">${ic(o.x[1],34)}</i><b>${esc(o.x[0])}</b><span>(${o.l.length} Member${o.l.length===1?"":"s"})</span></button>`;
 VIEW.home=()=>{const m=me(),an=pubAnns()[0],n=upcoming().length,al=SK_ALB[0],top=sectList().filter(o=>o.l.length);
  const kp=(l,v,c,i1,to,act)=>`<button style="background:${c}" data-a="${act||"tab"}" data-n="${to}"><b>${v}</b>${ic(i1,24)}<span>${l}</span></button>`;
  return hdr("BBC App",0,"Beyond Business Community")+`<main class="mh"><div class="mh-wel">${av(m,58)}<div><small>${greet()}</small><b>${esc(m.name)}</b><span>${esc(m.biz)}</span></div></div>${memBanner()}`+
- `<div class="mh-stats">${kp("Members",S.members.filter(x=>x.status==="approved").length,"linear-gradient(135deg,#0B2B5E,#0E3F8C)","users","dir")}${kp("Upcoming Events",n,"linear-gradient(135deg,#C02A93,#A61E86)","cal","events")}${kp("New Alerts",unread(),"linear-gradient(135deg,#FF9416,#EC7A0C)","mega","notif","go")}</div>`+
+ `<div class="mh-stats">${kp("Members",people().length,"linear-gradient(135deg,#0B2B5E,#0E3F8C)","users","dir")}${kp("Upcoming Events",n,"linear-gradient(135deg,#C02A93,#A61E86)","cal","events")}${kp("New Alerts",unread(),"linear-gradient(135deg,#FF9416,#EC7A0C)","mega","notif","go")}</div>`+
  `<div class="mh-card mh-quick"><div class="gtl">`+TL2("anns","mega","Updates",CL.org,"go")+TL2("notif","bell","Notifications",CL.rose,"go",unread()||"")+TL2("events","cal","Events",CL.grn,null,n||"")+TL2("learn","book","Learning",CL.amb)+`</div></div>`+
  (top.length?`<div class="mh-card"><div class="mh-h"><i style="background:#D6246E">${ic("grid",20)}</i><b>Business Categories</b></div><div class="mh-cats">${top.map(secTile).join("")}</div></div>`:"")+
  (an?`<div class="mh-card"><div class="mh-h"><i style="background:${CL.org}">${ic("mega",20)}</i><b>Latest Announcement</b><button data-a="go" data-n="anns">See all</button></div><div class="mh-ann"><div><b>${esc(an.t)}</b><p>${esc(an.b)}</p><div class="mh-meta"><em>BBC Skin</em>${dstr(an.d)}</div></div></div></div>`:"")+
@@ -1232,7 +1254,7 @@ const memBanner=()=>{const m=me(),p=m&&m.plan,d=dleft(m);if(!p||d==null)return""
  if(d<=10)return `<button class="card mbn" style="width:100%" data-a="go" data-n="plan"><b>Membership expires in ${d} day${d===1?"":"s"}</b><p class="hint" style="margin:2px 0 0">Valid till ${dfmt(p.end)} · Tap to renew</p></button>`;return""};
 
 /* payment UI */
-const PLAN_SHORT=["Community chat","Member directory","Business catalogue","Verified badge","Events","Learning hub","Updates","Alerts"];
+const PLAN_SHORT=["Community chat","Member directory","Catalogue on your profile","Verified badge","Events","Learning hub","Updates","Alerts"];
 const planCard=()=>`<div class="pl"><i>${ic("shield",20)}</i><div class="g"><b>Annual membership</b><span>365 days · all features</span></div><div class="pp">${inr(FEE)}</div></div><details class="inc"><summary>What’s included</summary><div class="ig">${PLAN_SHORT.map(x=>`<span>${ic("check",14)}${x}</span>`).join("")}</div><p class="hint">The plan ends automatically after ${DAYS} days. We send an SMS and an in-app reminder 10 days before.</p></details>`;
 const payTail=()=>`<p class="hint" style="text-align:center;margin-top:12px">${U.adm?"The new member goes to Approvals for verification.":"A BBC Skin administrator verifies your payment before approval."}</p>`;
 const payErr=()=>U.err.pay?`<div class="er" style="margin:10px 2px">${U.err.pay}</div>`:"";
@@ -1409,8 +1431,8 @@ ADM.a_con=()=>{const sec=(k,title,btn,empt)=>{const L=gl(k),ib='width:34px;heigh
  return ahdr("Updates","","Announcements and resources")+`<main>${sec("ann","Announcements","New","No announcements yet.")}${sec("res","Resources","Add resource","No resources yet.")}</main>`+nav()};
 
 /* per-member restrictions */
-const RFEAT=[["chat","Community chat"],["dir","Member directory"],["events","Events"],["learn","Learning hub"],["cat","Business catalogue"]];
-const RROUTE={comm:"chat",sectors:"dir",sector:"dir",dir:"dir",prof:"dir",events:"events",learn:"learn",res:"learn",cat:"cat",mycat:"cat"};
+const RFEAT=[["chat","Community chat"],["dir","Member directory"],["events","Events"],["learn","Learning hub"]];
+const RROUTE={comm:"chat",sectors:"dir",sector:"dir",dir:"dir",prof:"dir",events:"events",learn:"learn",res:"learn"};
 const rcount=m=>m&&m.restrict?Object.values(m.restrict).filter(Boolean).length:0;
 const restrictedFeat=()=>{const m=me();if(!m||m.role==="BBC Skin Admin"||!m.restrict)return null;const f=RROUTE[U.r.n];if(!f)return null;if(U.r.n==="prof"&&+U.r.id===m.id)return null;return m.restrict[f]?f:null};
 VIEW.restricted=()=>{const f=restrictedFeat(),lab=(RFEAT.find(x=>x[0]===f)||[0,"this feature"])[1];return hdr(lab,"","Restricted")+`<main><div class="gws" style="padding-top:40px"><div class="gic bad">${ic("lock",30)}</div><b style="font-size:18px">Access restricted</b><span class="hint">BBC Skin has restricted your access to ${lab}. Please contact the BBC Skin team to restore it.</span></div><button class="btn" data-a="tab" data-n="home">Back to home</button></main>`+nav()};
@@ -1525,7 +1547,7 @@ function purgeUnpaid(){const bef=S.members.length;
 /* ===== Members & Directory at scale: compact list, A-Z, 20 at a time, app-style filters ===== */
 I.sliders="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M7 10v4M17 16v4";
 {const PG=20,
- mAll=a=>a?S.members.filter(m=>m.role!=="BBC Skin Admin"&&m.status==="approved"):visible(),
+ mAll=a=>a?S.members.filter(m=>m.role!=="BBC Skin Admin"&&m.status==="approved"):visible().filter(m=>m.id!==S.session),
  nfil=a=>(U.ind?1:0)+(U.sect?1:0),
  mFilter=a=>{const q=U.q.toLowerCase().trim();return mAll(a).filter(m=>(!U.sect||sectOf(m)===U.sect)&&(!U.ind||m.ind===U.ind)&&(!U.loc||m.loc===U.loc)&&(!a||((!U.mst||(U.mst==="restricted"?rcount(m)>0:m.status===U.mst))&&(!U.act||actOf(m)===U.act)))&&(!q||(m.name+" "+m.biz+" "+(m.desig||"")+" "+(m.loc||"")+" "+(m.ind||"")+" "+(m.services||[]).join(" ")+(a?" "+(m.email||"")+" "+(m.phone||""):" "+(m.desc||""))).toLowerCase().includes(q))).sort((x,y)=>x.name.localeCompare(y.name))},
  mRow=(m,a)=>{const rc=a?rcount(m):0,tg=a&&m.status!=="approved"?st(m.status):"";
@@ -1579,7 +1601,22 @@ function v12fix(){let ch=false;
   [[31,1,"Fresh stock at Green Basket today. Retail orders are open.",A1],[32,2,"Sample spread from last weekend’s wedding. Happy to quote for your event.",A2],[33,10,"New cotton and handloom range just arrived. Bulk rates available.",A3]].forEach(([id,by,tx,img],i)=>{if(!S.msgs.some(x=>x.id===id))S.msgs.push({id,by,ts:Math.max(0,...S.msgs.map(y=>y.ts||0))+6e4,ty:"Message",tx,att:[],img})});
   S.mseed=1;ch=true}
  if(ch)save()}
-v12fix();purgeUnpaid();
+/* sample registrations for the admin Approvals screen (demo data, added once) */
+if(!S.sampleAppr){[
+[201,"Anitha","Pondy Bakes","Food & Catering","Puducherry",1,"UPI QR","UTR 512345678901"],
+[202,"Suresh","Sri Vinayaga Hardware","Retail","Villupuram",2,"UPI QR","UTR 512345678902"],
+[203,"Meena","Cuddalore Craft Studio","Manufacturing","Cuddalore",3,"Cash / bank transfer","RCPT-1043"],
+[204,"Karthik","Auro Digital Works","Technology","Puducherry",5,"Cash / bank transfer","NEFT-88217"]
+].forEach(([id,name,biz,ind,loc,days,method,ref])=>{if(S.members.some(m=>m.id===id))return;const paid=Date.now()-days*864e5,email=name.toLowerCase()+".sample@bbc.demo";
+S.members.push({id,name,biz,desig:"Founder",ind,loc,desc:"Sample registration for demo review.",services:[ind],offer:"",need:"",cat:[],img:"",img2:"",email,phone:"+91 90000 0"+(1000+id),status:"pending",role:"Pending User",visible:true,since:"2026",pw:"demo123",plan:{amt:FEE,days:DAYS,method,ref,txn:"BBCS"+id,paidOn:paid,payStatus:"paid"}})});
+S.sampleAppr=1;save()}
+v12fix();purgeUnpaid();ensureLedger();
+/* sample catalogue items for demo members (added once; only where the catalogue is empty) */
+if(!S.sampleCat){const PR={1:[350,900,0],2:[450,220,0],3:[2500,3500,3000],4:[25000,8000,6000],5:[1500,1200,0],6:[650,150,550],7:[5000,1500,4000],8:[400,900,0],9:[300,2500,500],10:[600,1800,0]};
+S.members.forEach(m=>{const pr=PR[m.id];if(!pr||(m.cat&&m.cat.length))return;
+m.cat=(m.services||[]).slice(0,3).map((n,i)=>({id:m.id*100+i+1,n,c:m.ind,d:n+" from "+m.biz+".",p:pr[i]?"From ₹"+pr[i].toLocaleString("en-IN"):"Price on request"}))});
+S.sampleCat=1;save()}
+
 
 /* ---- 3. Navigation: smart back, history/hardware back, swipe, Esc ---- */
 const atRoot=()=>{if(skClose)return false;const n=U.r.n;if(U.gw||U.menu||U.emo||U.tray||U.sel||(n==="comm"&&U.cso))return false;if(STATIC_AUTH.includes(n))return true;return ROOTS.has(n)&&!U.stack.length};
@@ -1592,7 +1629,7 @@ function smartBack(){if(skClose)return skClose();const n=U.r.n;
  if(n==="comm"&&U.cso){U.cso=false;U.csq="";return render()}
  if(n==="register")return A.rback();
  if(n==="renew")return A.renewback();
- if(n==="forgot")return to("login");
+ if(n==="forgot")return A.fgback();
  if(n==="login")return to("splash");
  if(STATIC_AUTH.includes(n))return;
  if(U.stack.length)return _origBack();
@@ -1804,12 +1841,21 @@ const _evA=VIEW.events;
 VIEW.events=()=>{if(!adm())return _evA();
  const albums=(_evA().match(/<h3>Event albums<\/h3>[\s\S]*?(?=<\/main>)/)||[""])[0],L=evSort();
  return hdr("Events","","Add and manage events")+`<main><button class="btn x" style="margin:0 0 12px" data-a="fnew" data-k="ev">+ Add event</button>`+(L.length?`<div class="lst">${L.map(evRow).join("")}</div>`:empty("No events yet. Tap “Add event” to create one."))+albums+`</main>`+nav()};
-/* Updates tab: events section next to announcements and resources */
-const _acA=ADM.a_con;
-ADM.a_con=()=>{const L=evSort(),sec=`<div class="sh"><b>Events<em style="background:#0B2B5E">${L.length}</em></b><button data-a="fnew" data-k="ev">+ Add event</button></div><div class="lst">${L.length?L.map(evRow).join(""):`<div class="emp" style="padding:18px">No events yet.</div>`}</div>`;
- return _acA().replace("Announcements and resources","Announcements, events and resources").replace("</main>",sec+"</main>")};
 }
 loadWebEvents=async()=>{WEB_STATE="ok"};
 loadWebEvents();
 render();
-</script></body></html>
+</script><script>
+/* in-page confirmation: some file viewers and phone previews block the browser's confirm() box */
+(()=>{let last=null;const ok=new Set();
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("button,a,[data-a]");if(t&&!t.closest("#cfm"))last=t},true);
+window.confirm=msg=>{if(ok.has(msg))return true;const el=last;document.getElementById("cfm")?.remove();
+const w=document.createElement("div");w.id="cfm";w.setAttribute("role","alertdialog");w.setAttribute("aria-modal","true");
+w.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(6,20,44,.55);display:flex;align-items:center;justify-content:center;padding:24px";
+w.innerHTML='<div style="background:#fff;color:#101828;border-radius:16px;padding:20px;width:100%;max-width:320px;max-height:80vh;overflow:auto"><p style="white-space:pre-line;font-size:14.5px;line-height:1.5;margin:0 0 16px"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" style="padding:10px 16px;border-radius:10px;border:1px solid #D0D5DD;background:#fff;color:#101828;font-weight:600">Cancel</button><button type="button" style="padding:10px 18px;border-radius:10px;border:0;background:#0B2B5E;color:#fff;font-weight:600">OK</button></div></div>';
+w.querySelector("p").textContent=msg;const[no,yes]=w.querySelectorAll("button");
+no.onclick=e=>{e.stopPropagation();w.remove();ok.clear()};
+yes.onclick=e=>{e.stopPropagation();w.remove();if(!el||!el.isConnected){ok.clear();return}ok.add(msg);el.click();if(!document.getElementById("cfm"))ok.clear()};
+document.body.appendChild(w);yes.focus();return false}})();
+</script>
+</body></html>
